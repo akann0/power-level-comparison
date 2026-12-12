@@ -9,7 +9,6 @@ interface ProfileCardProps {
 
 /* Displays entity profile with image, name, and overall score */
 export function ProfileCard({ entity, side, overallScore, isWinner }: ProfileCardProps) {
-  const accentColor = side === 'left' ? 'bg-entity-blue' : 'bg-entity-red';
   const textColor = side === 'left' ? 'text-entity-blue' : 'text-entity-red';
   const glowClass = isWinner ? 'glow-gold ring-4 ring-winner-gold' : '';
 

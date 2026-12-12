@@ -1,6 +1,6 @@
 ower Level Comparison Generator - Complete Project Specification
 Project Overview
-A web application that takes two entities (people, characters, objects, etc.) and generates a comprehensive power-level comparison by analyzing their Wikipedia pages using BERT embeddings and NLP techniques. The system extracts and compares quantifiable attributes across multiple dimensions to create a "versus" style breakdown.
+A web application that takes two entities (people, characters, objects, etc.) and generates a comprehensive power-level comparison by analyzing their Wikipedia pages with THX-01 decision questions and NLP techniques. The system extracts and compares attributes across multiple dimensions to create a "versus" style breakdown.
 Core Functionality
 1. Input System
 
@@ -20,12 +20,12 @@ Pull relevant sections: Biography, Career, Physical characteristics, Achievement
 Handle disambiguation pages by prompting user to select specific entity
 Cache Wikipedia content to reduce API calls
 
-BERT-Based Analysis
+THX-01 Decision Analysis
 
-Use a pre-trained BERT model (via Hugging Face Transformers.js or similar)
-Generate embeddings for relevant text chunks from each Wikipedia page
-Semantic similarity scoring for attribute extraction
-Query-based extraction: Use attribute templates to find relevant information
+Load `doofz/THX-01` in the Python backend using the `thx01` package
+Ask typed ordinal-score questions about relevant attributes in each Wikipedia extract
+Use calibrated score distributions and supporting citations in comparison results
+Use THX-01 instead of generic BERT embedding similarity for semantic attribute analysis
 
 3. Comparison Attributes
 Physical Attributes
@@ -54,7 +54,7 @@ Versatility: Range of skills, cross-domain competence
 Extraction Methods
 
 Direct numerical extraction: Parse explicit numbers from infoboxes and text (e.g., "6'1" tall", "225 lbs")
-Semantic analysis: Use BERT to find sentences discussing each attribute
+Semantic analysis: Use THX-01 to score evidence discussing each attribute
 Comparative language detection: Identify descriptive terms (e.g., "incredibly fast", "superhuman strength")
 Normalization: Convert all measurements to consistent units
 
@@ -121,55 +121,31 @@ but keep it to a React-TS simple framework if possible
 Backend/API Layer
 
 Wikipedia API: For content retrieval and search
-BERT Model Integration:
+THX-01 Model Integration:
 
-Option 1: Transformers.js (run BERT in browser)
-Option 2: Backend service with Python + Hugging Face Transformers
-Option 3: API endpoint to hosted BERT service
+Run the `doofz/THX-01` decision model in the Python backend using the `thx01` package
+Download the public model weights from Hugging Face on first use; no hosted inference API token is needed
+Retain the model's calibrated ordinal scores and citations when creating attribute results
 
 
 Caching: LocalStorage for recent comparisons, IndexedDB for Wikipedia content
 Rate limiting: Manage API calls to respect Wikipedia's policies
 
 ML/NLP Components
-BERT Model Selection
+THX-01 Decision Scoring
 
-Recommended model: sentence-transformers/all-MiniLM-L6-v2 (lightweight, fast)
-Alternative: bert-base-uncased (more accurate, heavier)
-Purpose: Generate embeddings for semantic similarity
-
-Attribute Extraction Prompts
-Create query templates for each attribute:
-javascriptconst attributeQueries = {
-  strength: [
-    "physical strength and power",
-    "lifting capacity and force",
-    "muscular ability and might"
-  ],
-  speed: [
-    "velocity and quickness",
-    "running speed and acceleration",
-    "reaction time and agility"
-  ],
-  // ... etc
-}
-Semantic Search Process
-
-Generate embeddings for attribute queries
-Generate embeddings for Wikipedia text chunks (paragraphs)
-Calculate cosine similarity between query and text embeddings
-Extract top-N most relevant passages
-Apply NER (Named Entity Recognition) to find numbers and measures
-Score based on relevance and numerical extraction
+Model: `doofz/THX-01`, loaded through the `thx01` Python package
+Purpose: Return calibrated ordinal scores and cited text for attribute questions
+Questions: Score strength, speed, intelligence, and influence using the Wikipedia extract
+Confidence: Use THX-01's calibrated confidence and score distribution
+Note: THX-01 uses an mmBERT-base encoder with a purpose-built decision head
 
 Data Processing Pipeline
 User Input → Wikipedia API Query → Page Content Extraction
      ↓
-Content Chunking (paragraphs/sections)
+Split Wikipedia extracts into up to ten context-sized chunks and retain the most confident cited answer per attribute
      ↓
-BERT Embedding Generation
-     ↓
-Attribute Query Matching (semantic similarity)
+THX-01 Attribute Questions and Citation Extraction
      ↓
 Numerical Extraction + NLP Analysis
      ↓
@@ -270,11 +246,11 @@ Basic scoring (numerical only)
 Simple bar chart comparisons
 Hardcoded attribute set
 
-Phase 2: BERT Integration (1-2 weeks)
+Phase 2: THX-01 Decision Analysis (1-2 weeks)
 
-Implement BERT model loading
-Semantic similarity scoring
-Query-based attribute extraction
+Load THX-01 in the backend
+Calibrated ordinal scoring and citation extraction
+Query-based attribute analysis
 Confidence scoring
 Evidence citation
 
@@ -297,9 +273,9 @@ Tournament mode
 Technical Considerations
 Performance Optimization
 
-Lazy loading: Load BERT model only when needed
-Web Workers: Run embeddings in background thread
-Content chunking: Process Wikipedia pages in manageable segments
+Lazy loading: Load THX-01 model only when needed
+Run model analysis in the backend
+Chunk Wikipedia extracts to fit the model context window
 Result caching: Store processed comparisons
 CDN for images: Fast Wikipedia image loading
 
@@ -363,7 +339,7 @@ Success Metrics
 Technical
 
 Page load time < 2 seconds
-BERT processing time < 5 seconds
+THX-01 processing time < 5 seconds
 Accuracy of numerical extraction > 90%
 Cache hit rate > 70%
 

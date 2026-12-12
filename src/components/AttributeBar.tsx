@@ -13,7 +13,6 @@ export function AttributeBar({ attribute, index }: AttributeBarProps) {
   const winner = attribute.scoreA > attribute.scoreB ? 'A' : 
                  attribute.scoreB > attribute.scoreA ? 'B' : 'tie';
   
-  const maxScore = Math.max(attribute.scoreA, attribute.scoreB, 1);
   const widthA = (attribute.scoreA / 100) * 100;
   const widthB = (attribute.scoreB / 100) * 100;
 

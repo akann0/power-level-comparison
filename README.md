@@ -1,6 +1,6 @@
 # Power Level Comparison Generator
 
-A web application that compares two entities (people, characters, objects) using Wikipedia data and NLP analysis to generate "versus" style power level breakdowns.
+A web application that compares two entities (people, characters, objects) using Wikipedia data and THX-01 decision analysis to generate "versus" style power level breakdowns.
 
 ## Features
 
@@ -54,21 +54,22 @@ src/
 ├── services/
 │   ├── wikipediaApi.ts     # Wikipedia API integration
 │   ├── attributeExtractor.ts # Basic attribute extraction
-│   └── huggingfaceApi.ts   # BERT integration (Phase 2)
+│   └── huggingfaceApi.ts   # THX-01 analysis API client
 ├── types/
 │   └── index.ts            # TypeScript interfaces
 ├── App.tsx                 # Main application component
 └── main.tsx                # Entry point
+```
 
 ## Backend Server
 
-- `server/` hosts a FastAPI service that wraps the Hugging Face inference endpoint.
-- Run `uvicorn server.app:app --host 0.0.0.0 --port 8080` after setting `HF_API_TOKEN` in `server/.env`.
-```
+- `server/` hosts the FastAPI service that runs THX-01 locally against Wikipedia extracts.
+- On first use, THX-01 downloads its public model weights from Hugging Face; set `THX01_MODEL` only to use a different model ID.
+- Install the backend requirements with `python -m pip install -r server/requirements.txt`, then start it from the project root with `python -m uvicorn server.app:app --host 127.0.0.1 --port 8080 --reload`.
+- Start the frontend separately with `npm run dev`. Vite proxies `/api/compare` to the backend.
 
 ## Future Enhancements (Phase 2+)
 
-- BERT-powered semantic analysis via Hugging Face
 - Radar chart visualization
 - Shareable comparison URLs
 - User accounts and comparison history

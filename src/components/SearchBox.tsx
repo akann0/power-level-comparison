@@ -48,7 +48,6 @@ export function SearchBox({ side, onSelect, selected }: SearchBoxProps) {
     return () => document.removeEventListener('click', handleClick);
   }, []);
 
-  const accentColor = side === 'left' ? 'entity-blue' : 'entity-red';
   const borderClass = side === 'left' ? 'border-entity-blue' : 'border-entity-red';
   const glowClass = side === 'left' ? 'glow-blue' : 'glow-red';
 

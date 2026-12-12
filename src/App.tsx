@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { WikiSearchResult, Entity, ComparisonResult } from './types';
+import { WikiSearchResult, ComparisonResult } from './types';
 import { SearchBox } from './components/SearchBox';
 import { ComparisonResults } from './components/ComparisonResults';
 import { LoadingScreen } from './components/LoadingScreen';
 import { fetchWikipediaPage } from './services/wikipediaApi';
 import { extractAttributes, calculateOverallScore } from './services/attributeExtractor';
-import { enhanceAttributesWithBERT } from './services/huggingfaceApi';
+import { enhanceAttributesWithTHX01 } from './services/huggingfaceApi';
 
 /* Featured matchup suggestions for the landing page */
 const FEATURED_MATCHUPS = [
@@ -41,7 +41,7 @@ function App() {
       }
 
       const basicAttributes = extractAttributes(entityA, entityB);
-      const attributes = await enhanceAttributesWithBERT(basicAttributes, entityA, entityB);
+      const attributes = await enhanceAttributesWithTHX01(basicAttributes, entityA, entityB);
       const { scoreA, scoreB } = calculateOverallScore(attributes);
       
       const result: ComparisonResult = {
